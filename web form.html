@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration Portal</title>
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 24px;
+      color: #171717;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: 2.35rem;
+    }
+
+    form {
+      display: grid;
+      gap: 24px;
+    }
+
+    fieldset {
+      padding: 14px 18px 18px;
+      border: 2px groove #ddd;
+    }
+
+    legend {
+      padding: 0 5px;
+      font-size: 1.2rem;
+    }
+
+    .field {
+      margin: 0 0 18px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field > label,
+    .field > span {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input,
+    select,
+    textarea {
+      font: 1rem Arial, sans-serif;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"] {
+      width: min(100%, 290px);
+      padding: 6px;
+    }
+
+    select {
+      min-width: 250px;
+      padding: 5px;
+    }
+
+    textarea {
+      width: min(100%, 650px);
+      min-height: 90px;
+      padding: 7px;
+    }
+
+    .inline label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-right: 12px;
+    }
+
+    .inline input {
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 7px 12px;
+      font: 1rem Arial, sans-serif;
+    }
+
+    .hint {
+      margin: 5px 0 0;
+      color: #555;
+      font: .85rem Arial, sans-serif;
+    }
+
+    @media (max-width: 520px) {
+      body { margin: 16px; }
+      h1 { font-size: 1.8rem; }
+      fieldset { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Registration Portal</h1>
+
+  <form action="#" method="post" enctype="multipart/form-data">
+    <fieldset>
+      <legend>1. Personal Informations</legend>
+
+      <div class="field">
+        <label for="full-name">Full Name</label>
+        <input
+          id="full-name"
+          name="fullName"
+          type="text"
+          placeholder="Enter your name"
+          autocomplete="name"
+          required
+          minlength="2"
+          maxlength="80"
+          pattern="[A-Za-zÀ-ÖØ-öø-ÿ' -]+"
+          title="Enter at least 2 letters; spaces, apostrophes, and hyphens are allowed."
+        >
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+          maxlength="254"
+        >
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile No.</label>
+        <input
+          id="mobile"
+          name="mobile"
+          type="tel"
+          placeholder="99999-99999"
+          autocomplete="tel"
+          required
+          pattern="[0-9]{5}-[0-9]{5}"
+          title="Enter 10 digits in this format: 99999-99999"
+        >
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of Birth</label>
+        <input
+          id="dob"
+          name="dateOfBirth"
+          type="date"
+          autocomplete="bday"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <span>Gender</span>
+        <div class="inline">
+          <label><input type="radio" name="gender" value="male" required> Male</label>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="other"> Other</label>
+          <label><input type="radio" name="gender" value="prefer-not-to-say"> Prefer not to say</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Academic and Technical Domain</legend>
+
+      <div class="field">
+        <label for="degree">Degree Program</label>
+        <select id="degree" name="degreeProgram" required>
+          <option value="" selected disabled>-- Select Course --</option>
+          <option value="btech">B.Tech</option>
+          <option value="be">B.E.</option>
+          <option value="bca">BCA</option>
+          <option value="mca">MCA</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="year">Current Year</label>
+        <input
+          id="year"
+          name="currentYear"
+          type="number"
+          min="1"
+          max="6"
+          step="1"
+          required
+          aria-describedby="year-hint"
+        >
+        <p class="hint" id="year-hint">Enter a year from 1 to 6.</p>
+      </div>
+
+      <div class="field">
+        <span>Core Domains</span>
+        <div class="inline">
+          <label><input type="checkbox" name="domains" value="web-development"> Web development</label>
+          <label><input type="checkbox" name="domains" value="artificial-intelligence"> Artificial Intelligence</label>
+          <label><input type="checkbox" name="domains" value="data-science"> Data Science</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="github">GitHub Profile</label>
+        <input
+          id="github"
+          name="githubProfile"
+          type="url"
+          placeholder="https://github.com/yourname"
+          pattern="https://github\.com/.+"
+          title="Enter your GitHub profile URL, starting with https://github.com/"
+        >
+      </div>
+
+      <div class="field">
+        <label for="resume">Upload Resume</label>
+        <input
+          id="resume"
+          name="resume"
+          type="file"
+          accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          required
+        >
+        <p class="hint">Accepted formats: PDF, DOC, or DOCX.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Security and Location</legend>
+
+      <div class="field">
+        <label for="password">Account Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+          maxlength="64"
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,64}"
+          title="Use 8–64 characters with at least one uppercase letter, one lowercase letter, and one number."
+        >
+        <p class="hint">Use 8–64 characters with uppercase, lowercase, and a number.</p>
+      </div>
+
+      <div class="field">
+        <label for="address">Current Address</label>
+        <textarea
+          id="address"
+          name="address"
+          placeholder="City, state / region"
+          autocomplete="street-address"
+          required
+          minlength="5"
+          maxlength="250"
+        ></textarea>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="inline">
+        <input type="checkbox" name="certify" value="yes" required>
+        I certify that all credentials provided are accurate and verified
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Submit Registration</button>
+      <button type="reset">Reset Form</button>
+    </div>
+  </form>
+</body>
+</html>
